@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mere Liye Ek Sawal...</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef8;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+            transition: background-color 0.8s ease;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+        }
+        h1 {
+            color: #d63384;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: relative;
+        }
+        .heart {
+            color: #ff4d6d;
+            font-size: 60px;
+            animation: beat 1s infinite alternate;
+        }
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+        .message-box h1 {
+            color: white;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="heart">❤️</div>
+        <h1>Kya tum hamesha meri bankar rahogi?</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // No button ko bhagane ka function
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = "fixed"; // Taki screen ke bahar na jaye
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Yes click karne par celebration
+        function celebrate() {
+            // Confetti effect chalao
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: ['#ff4d6d', '#ffffff', '#ff85a1']
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: ['#ff4d6d', '#ffffff', '#ff85a1']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+
+            // UI badal do
+            document.body.style.backgroundColor = "#ff4d6d";
+            document.getElementById('mainContainer').innerHTML = `
+                <div class="message-box">
+                    <h1 style="color: white;">Yayy! ❤️ She Said YES! 💍</h1>
+                    <p style='font-size:60px;'>🥰🌹✨</p>
+                    <p style="color: white; font-size: 1.5rem;">I Love You Forever!</p>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
